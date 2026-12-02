@@ -757,7 +757,13 @@ class Collab extends PureComponent<CollabProps, CollabState> {
   ): ReconciledExcalidrawElement[] => {
     const localElements = this.getSceneElementsIncludingDeleted();
     const appState = this.excalidrawAPI.getAppState();
-    const restoredRemoteElements = restoreElements(remoteElements, null);
+    // An "iframe" element carries HTML in customData.generationData that the
+    // editor renders in a frame with scripts enabled. Do not accept such
+    // elements from the room.
+    const restoredRemoteElements = restoreElements(
+      remoteElements.filter((element) => element.type !== "iframe"),
+      null,
+    );
     const reconciledElements = reconcileElements(
       localElements,
       restoredRemoteElements as RemoteExcalidrawElement[],
