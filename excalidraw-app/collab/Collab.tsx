@@ -20,7 +20,6 @@ import type {
 import {
   CaptureUpdateAction,
   getSceneVersion,
-  restoreElements,
   zoomToFitBounds,
   reconcileElements,
 } from "@excalidraw/excalidraw";
@@ -48,6 +47,7 @@ import {
   generateCollaborationLinkData,
   getCollaborationLink,
   getSyncableElements,
+  restoreRemoteElements,
 } from "../data";
 import {
   isSavedToStorage,
@@ -757,7 +757,7 @@ class Collab extends PureComponent<CollabProps, CollabState> {
   ): ReconciledExcalidrawElement[] => {
     const localElements = this.getSceneElementsIncludingDeleted();
     const appState = this.excalidrawAPI.getAppState();
-    const restoredRemoteElements = restoreElements(remoteElements, null);
+    const restoredRemoteElements = restoreRemoteElements(remoteElements);
     const reconciledElements = reconcileElements(
       localElements,
       restoredRemoteElements as RemoteExcalidrawElement[],
