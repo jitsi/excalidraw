@@ -8,7 +8,7 @@ import {
   IV_LENGTH_BYTES,
 } from "@excalidraw/excalidraw/data/encryption";
 import { serializeAsJSON } from "@excalidraw/excalidraw/data/json";
-import { restore } from "@excalidraw/excalidraw/data/restore";
+import { restore, restoreElements } from "@excalidraw/excalidraw/data/restore";
 import type { ImportedDataState } from "@excalidraw/excalidraw/data/types";
 import type { SceneBounds } from "@excalidraw/excalidraw/element/bounds";
 import { isInvisiblySmallElement } from "@excalidraw/excalidraw/element/sizeHelpers";
@@ -39,6 +39,15 @@ import { saveFilesToStorage } from "./storage";
 
 export type SyncableExcalidrawElement = OrderedExcalidrawElement &
   MakeBrand<"SyncableExcalidrawElement">;
+
+// Only accept generated HTML previews from the local scene, never from a room.
+export const restoreRemoteElements = (
+  elements: ImportedDataState["elements"],
+) =>
+  restoreElements(
+    elements?.filter((element) => element.type !== "iframe"),
+    null,
+  );
 
 export const isSyncableElement = (
   element: OrderedExcalidrawElement,

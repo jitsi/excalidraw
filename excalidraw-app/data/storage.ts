@@ -28,7 +28,7 @@ import {
 } from "@excalidraw/excalidraw/data/encryption";
 import { MIME_TYPES } from "@excalidraw/excalidraw/constants";
 import type { SyncableExcalidrawElement } from ".";
-import { getSyncableElements } from ".";
+import { getSyncableElements, restoreRemoteElements } from ".";
 import type { Socket } from "socket.io-client";
 import type { RemoteExcalidrawElement } from "@excalidraw/excalidraw/data/reconcile";
 
@@ -484,7 +484,7 @@ export const loadFromStorage = async (
   }
   
   const elements = getSyncableElements(
-    restoreElements(await decryptElements(storedScene, roomKey), null),
+    restoreRemoteElements(await decryptElements(storedScene, roomKey)),
   );
 
   if (socket) {
